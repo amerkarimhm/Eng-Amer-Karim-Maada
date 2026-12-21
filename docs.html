@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التوثيق — حاسبة تكلفة تشغيل المعدة بالساعة · Eng Amer Karim</title>
+<meta name="description" content="توثيق حاسبة تكلفة المعدة: الرموز والوحدات، معادلات الإهلاك والفائدة والتأمين والصيانة والوقود والمشغل، مثال محلول، المصادر، حدود الاستخدام والإدخال والاختبارات.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="التوثيق — حاسبة تكلفة تشغيل المعدة بالساعة">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Maada/docs.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b1220;--card:#101b2d;--line:#1e2f47;--ink:#e9f0fb;--mut:#96a7c2;--gold:#ffd08a;--mint:#8ff0b8;--blue:#9fc7ff}
+body{margin:0;background:radial-gradient(1000px 520px at 85% -10%,#132340 0%,var(--bg) 60%);color:var(--ink);
+ font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.85}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(9,16,29,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:9}
+.hd{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.brand{font-weight:800}
+.back{margin-inline-start:auto;color:#cfe0ff;text-decoration:none;background:#16233a;border:1px solid var(--line);
+ border-radius:999px;padding:6px 13px;font-size:.88rem}
+.back:hover{border-color:#33507d}
+h1{font-size:1.9rem;line-height:1.4;margin:26px 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+h2{font-size:1.22rem;margin:34px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 4px;color:#cfe0ff}
+p{color:#c8d6ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+ul,ol{color:#c8d6ea;padding-inline-start:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid #1a2942;vertical-align:top}
+th{background:#0d1930;color:#b9c9e4;font-size:.84rem}
+tr:last-child td{border-bottom:none}
+code{background:#0b1626;border:1px solid #1d2f49;border-radius:6px;padding:1px 6px;font-size:.9em;color:#cfe6ff;direction:ltr;unicode-bidi:isolate}
+.eq{background:#0b1626;border:1px solid #1d2f49;border-inline-start:3px solid var(--blue);border-radius:10px;
+ padding:9px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;
+ font-size:.92rem;color:#d8ecff;overflow-x:auto}
+.eq b{color:var(--gold)}
+.note{background:#0b1a2c;border:1px solid #1e3350;border-inline-start:3px solid var(--mint);border-radius:10px;padding:11px 14px;color:#c8d8ef;font-size:.92rem}
+.warn{background:#241a0d;border-color:#5a3f1c;border-inline-start-color:#ffb86b;color:#ffd9a8}
+.num{direction:ltr;display:inline-block}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 34px;color:var(--mut);font-size:.88rem}
+footer a{color:#a9c4ea;text-decoration:none;margin-inline-end:12px}
+footer a:hover{color:#e8f0ff}
+@media(max-width:600px){h1{font-size:1.45rem}.eq{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd"><div class="brand">Eng Amer Karim</div><a class="back" href="index.html">← رجوع للحاسبة</a></div>
+</header>
+<div class="wrap">
+<h1>توثيق حاسبة تكلفة تشغيل المعدة</h1>
+<p class="sub">كل بند في سعر الساعة مكتوب بمعادلته ومصدره، واللي تقديري متسجّل كده.</p>
+
+<h2>الفكرة في سطرين</h2>
+<div class="card">
+<p>سعر ساعة المعدة مش سعر الوقود. المعدة بتكلّف إهلاك وفايدة على الفلوس المرتبطة فيها وتأمين وصيانة حتى وهي واقفة، ووقود وزيوت ومشغل وهي شغالة.</p>
+<p>الحاسبة بتفصل البنود دي، وتطلع سعر الساعة وتكلفة المتر المكعب من الإنتاجية، وتقارن التملّك بالإيجار على ساعات شغل مختلفة.</p>
+</div>
+
+<h2>١. الرموز والوحدات</h2>
+<div class="card"><table>
+<thead><tr><th>الرمز</th><th>المعنى</th><th>الوحدة</th></tr></thead><tbody>
+<tr><td><code>P</code></td><td>سعر شراء المعدة</td><td>جنيه</td></tr>
+<tr><td><code>n</code></td><td>العمر الافتراضي</td><td>سنة</td></tr>
+<tr><td><code>H</code></td><td>ساعات الشغل الفعلية في السنة</td><td>ساعة/سنة</td></tr>
+<tr><td><code>s</code></td><td>قيمة الإنقاذ (نسبة من سعر الشراء)</td><td>٪</td></tr>
+<tr><td><code>i</code></td><td>فايدة رأس المال السنوية</td><td>٪/سنة</td></tr>
+<tr><td><code>ins</code></td><td>التأمين والضرائب السنوية (نسبة من السعر)</td><td>٪/سنة</td></tr>
+<tr><td><code>m</code></td><td>الصيانة والإصلاح السنوية (نسبة من السعر)</td><td>٪/سنة</td></tr>
+<tr><td><code>f</code></td><td>استهلاك الوقود</td><td>لتر/ساعة</td></tr>
+<tr><td><code>f_p</code></td><td>سعر لتر الوقود</td><td>جنيه/لتر</td></tr>
+<tr><td><code>o</code></td><td>الزيوت والشحوم (نسبة من تكلفة الوقود)</td><td>٪</td></tr>
+<tr><td><code>W</code></td><td>أجر المشغل في اليوم</td><td>جنيه/يوم</td></tr>
+<tr><td><code>h_d</code></td><td>ساعات العمل في اليوم</td><td>ساعة/يوم</td></tr>
+<tr><td><code>Q</code></td><td>إنتاجية المعدة</td><td>م³/ساعة</td></tr>
+<tr><td><code>R</code></td><td>سعر الإيجار بالساعة</td><td>جنيه/ساعة</td></tr>
+</tbody></table></div>
+
+<h2>٢. المعادلات خطوة بخطوة</h2>
+
+<h3>الخطوة ١ — ساعات العمر</h3>
+<div class="eq">H_life = n × H</div>
+<p>ده المقام اللي التكلفة الثابتة بتتقسم عليه. كل ما الساعات أكتر، الساعة بترخص.</p>
+
+<h3>الخطوة ٢ — الإهلاك (القسط الثابت)</h3>
+<div class="eq">Dep = P × (1 − s/100) / (n × H)</div>
+<p>اللي بيضيع من قيمة المعدة هو الفرق بين سعر الشراء وقيمة الإنقاذ، موزّع على ساعات العمر.</p>
+
+<h3>الخطوة ٣ — الفايدة على رأس المال</h3>
+<div class="eq">C_avg = P × (n + 1) / (2n)<br>Int = C_avg × (i/100) / H</div>
+<p>رأس المال المرتبط في المعدة بيقل كل سنة مع الإهلاك، فالمتوسط <code>(n+1)/2n</code> بيقرب الفايدة الحقيقية أحسن من حسابها على السعر كامل طول العمر. للعمر ٨ سنين المتوسط = ٩÷١٦ = ٠٫٥٦٢٥ من السعر.</p>
+
+<h3>الخطوة ٤ — التأمين والضرائب</h3>
+<div class="eq">Ins = P × (ins/100) / H</div>
+
+<h3>الخطوة ٥ — الصيانة والإصلاح</h3>
+<div class="eq">Mnt = P × (m/100) / H</div>
+<p>النسبة من سعر الشراء لأن قطع الغيار بتكبر مع حجم المعدة. في الواقع الصيانة بتزيد مع العمر؛ النسبة الثابتة دي متوسط على العمر كله.</p>
+
+<h3>الخطوة ٦ — الوقود والزيوت</h3>
+<div class="eq">Fuel = f × f_p<br>Oil = Fuel × (o/100)</div>
+
+<h3>الخطوة ٧ — المشغل</h3>
+<div class="eq">Op = W / h_d</div>
+
+<h3>الخطوة ٨ — سعر الساعة وتكلفة الوحدة</h3>
+<div class="eq">C_hour = Dep + Int + Ins + Mnt + Fuel + Oil + Op<br>C_unit = C_hour / Q</div>
+<p>البنود الأربعة الأولى ثابتة (بتتحمل حتى لو المعدة واقفة)، والتلاتة الأخيرة متغيرة مع الشغل.</p>
+
+<h3>الخطوة ٩ — مقارنة الإيجار</h3>
+<div class="eq">Δ = R − C_hour &nbsp;→&nbsp; موجب: التملّك أرخص · سالب: الإيجار أرخص</div>
+
+<h2>٣. مثال محلول بالأرقام</h2>
+<div class="card">
+<p>حفّار: سعر ١٬٥٠٠٬٠٠٠ جنيه · عمر ٨ سنين · ١٬٨٠٠ ساعة/سنة · إنقاذ ٢٠٪ · فايدة ١٨٪ · تأمين ١٪ · صيانة ٨٪ · وقود ١٢ لتر/ساعة بسعر ١٥ جنيه · زيوت ١٥٪ من الوقود · مشغل ٣٥٠ جنيه/يوم على ٨ ساعات · إنتاجية ٢٥ م³/ساعة · إيجار ٩٠٠ جنيه/ساعة.</p>
+<table>
+<thead><tr><th>البند</th><th>الحساب</th><th>جنيه/ساعة</th></tr></thead><tbody>
+<tr><td>ساعات العمر</td><td>8 × 1,800</td><td><span class="num">14,400 h</span></td></tr>
+<tr><td>الإهلاك</td><td>1,500,000 × 0.80 ÷ 14,400</td><td><span class="num">83.33</span></td></tr>
+<tr><td>متوسط رأس المال</td><td>1,500,000 × 9 ÷ 16</td><td><span class="num">843,750 EGP</span></td></tr>
+<tr><td>الفايدة</td><td>843,750 × 0.18 ÷ 1,800</td><td><span class="num">84.38</span></td></tr>
+<tr><td>تأمين وضرائب</td><td>1,500,000 × 0.01 ÷ 1,800</td><td><span class="num">8.33</span></td></tr>
+<tr><td>صيانة وإصلاح</td><td>1,500,000 × 0.08 ÷ 1,800</td><td><span class="num">66.67</span></td></tr>
+<tr><td>وقود</td><td>12 × 15</td><td><span class="num">180.00</span></td></tr>
+<tr><td>زيوت وشحوم</td><td>180 × 0.15</td><td><span class="num">27.00</span></td></tr>
+<tr><td>مشغل</td><td>350 ÷ 8</td><td><span class="num">43.75</span></td></tr>
+<tr><td><b>الإجمالي</b></td><td>مجموع السبعة</td><td><b><span class="num">493.46</span></b></td></tr>
+<tr><td>الثابت / المتغير</td><td>242.71 / 250.75</td><td><span class="num">49.2 % / 50.8 %</span></td></tr>
+<tr><td>تكلفة المتر المكعب</td><td>493.46 ÷ 25</td><td><span class="num">19.74 EGP/m³</span></td></tr>
+<tr><td>تكلفة السنة</td><td>493.46 × 1,800</td><td><span class="num">888,225 EGP</span></td></tr>
+<tr><td>الفرق عن الإيجار</td><td>900 − 493.46</td><td><span class="num">+406.54</span></td></tr>
+</tbody></table>
+<p>الأرقام دي هي نفسها اللي بتطلع في الحاسبة بنفس المدخلات.</p>
+</div>
+
+<h2>٤. المصادر</h2>
+<div class="card">
+<ul>
+<li><b>الإهلاك بالقسط الثابت</b> — طريقة محاسبية قياسية (Straight-line depreciation)، متعارف عليها في تسعير معدات التنفيذ.</li>
+<li><b>متوسط رأس المال (n+1)/2n</b> — تقريب شائع في حاسبات تكلفة المعدات (مدرسة «متوسط رأس المال» في حساب الفايدة). <b>تقريبي</b> وليس جدول سداد.</li>
+<li><b>الزيوت ١٥٪ من الوقود</b> — نسبة تقديرية متعارف عليها للمعدات التقيلة. <b>تقديري</b>.</li>
+<li><b>الصيانة ٥–١٠٪ من سعر الشراء سنوياً</b> — مدى تقديري للمعدات التقيلة، مش بند كود.</li>
+<li><b>معدلات الاستهلاك والإنتاجية</b> — بتختلف بحسب الماركة والموديل وظروف الموقع، والحاسبة بتاخدها منك مش بتفترضها.</li>
+</ul>
+<div class="note">سياسة المصادر: مفيش رقم بند كود أو صفحة مخترع. أي رقم تقديري مكتوب جنبه «تقديري».</div>
+</div>
+
+<h2>٥. حدود الاستخدام</h2>
+<div class="card">
+<ul>
+<li>دي حاسبة <b>تكلفة</b>، مش سعر بيع. الربح والمصاريف الإدارية والمخاطر والضرايب بتتضاف فوقها.</li>
+<li>الحساب <b>متوسط سنوي</b>، مش جدول تمويل بنكي بجدول سداد وأقساط.</li>
+<li>مش داخلة: نقل المعدة بين المواقع، التركيب والفك، توقف الأعطال، غرامات التأخير، تأمين التشغيل، ومصاريف السكن والمواصلات لو الموقع بعيد.</li>
+<li>الإنتاجية اللي بتكتبها هي اللي بتحدد تكلفة الوحدة — لو الإنتاجية الحقيقية أقل (تربة أصعب، مساحة ضيقة)، تكلفة المتر المكعب بتزيد بنفس النسبة.</li>
+<li>مفيش تعديل تلقائي للصيانة مع العمر (بتزيد فعلياً في السنين الأخيرة)، ولا إعادة بيع في نص العمر.</li>
+</ul>
+</div>
+
+<h2>٦. حدود الإدخال</h2>
+<div class="card"><table>
+<thead><tr><th>المدخل</th><th>المدى</th><th>لو خرجت عن المدى</th></tr></thead><tbody>
+<tr><td>سعر الشراء</td><td><span class="num">50,000 – 20,000,000</span> جنيه</td><td>بيتقص على أقرب حد</td></tr>
+<tr><td>العمر</td><td><span class="num">2 – 20</span> سنة</td><td>بيتقص على أقرب سنة</td></tr>
+<tr><td>ساعات السنة</td><td><span class="num">500 – 4,000</span> ساعة</td><td>بتتقص، وتحت ١٬٠٠٠ ساعة بيطلع تحذير</td></tr>
+<tr><td>قيمة الإنقاذ</td><td><span class="num">0 – 40 %</span></td><td>بتتقص، وفوق ٣٠٪ بيطلع تحذير</td></tr>
+<tr><td>الفايدة</td><td><span class="num">0 – 40 %</span></td><td>بتتقص، وفوق ٢٥٪ بيطلع تحذير</td></tr>
+<tr><td>التأمين</td><td><span class="num">0 – 6 %</span></td><td>بيتقص على أقرب حد</td></tr>
+<tr><td>الصيانة</td><td><span class="num">0 – 30 %</span></td><td>بتتقص على أقرب حد</td></tr>
+<tr><td>الوقود</td><td><span class="num">0 – 80</span> لتر/ساعة</td><td>بيتقص، وصفر بيطلع تحذير</td></tr>
+<tr><td>سعر اللتر</td><td><span class="num">5 – 60</span> جنيه</td><td>بيتقص على أقرب حد</td></tr>
+<tr><td>الزيوت</td><td><span class="num">0 – 40 %</span></td><td>بتتقص على أقرب حد</td></tr>
+<tr><td>أجر المشغل</td><td><span class="num">0 – 2,000</span> جنيه/يوم</td><td>بيتقص على أقرب حد</td></tr>
+<tr><td>ساعات اليوم</td><td><span class="num">4 – 24</span></td><td>بتتقص على أقرب ساعة</td></tr>
+<tr><td>الإنتاجية</td><td><span class="num">1 – 300</span> م³/ساعة</td><td>بتتقص، ومفيش قسمة على صفر</td></tr>
+<tr><td>الإيجار</td><td><span class="num">0 – 5,000</span> جنيه/ساعة</td><td>بيتقص على أقرب حد</td></tr>
+<tr><td>خانة فاضية أو نص</td><td>—</td><td>بترجع للحد الأدنى بدل NaN</td></tr>
+</tbody></table>
+<p>مفيش حالة بتطلّع NaN أو بتعلّق الحساب: كل مقامات الحساب (ساعات السنة، ساعات العمر، ساعات اليوم، الإنتاجية) أكبر من صفر بالمدى المقصوص.</p></div>
+
+<h2>٧. الاختبارات المتطرفة</h2>
+<div class="card"><table>
+<thead><tr><th>الحالة</th><th>المدخلات</th><th>النتيجة</th></tr></thead><tbody>
+<tr><td>أقصى تكلفة</td><td>سعر ٢٠ مليون · عمر ٢ · ٤٬٠٠٠ ساعة · إنقاذ ٠ · فايدة ٤٠٪ · صيانة ٣٠٪ · وقود ٨٠ لتر بسعر ٦٠ · إنتاجية ١ م³/س</td><td>ساعة ١٣٬٠٢٠ جنيه · م³ ١٣٬٠٢٠ جنيه · الإيجار أرخص بـ١٣٬٠٢٠</td></tr>
+<tr><td>أقل تكلفة</td><td>سعر ٥٠ ألف · عمر ٢٠ · ٥٠٠ ساعة · إنقاذ ٤٠٪ · فايدة ٠ · وقود ٠</td><td>ساعة ٣ جنيه · م³ ٠٫٠١ جنيه · التملّك أرخص بـ٤٬٩٩٧</td></tr>
+<tr><td>قيم فوق الحد</td><td>كل الخانات ٩٩٩</td><td>بتتقص على الحدود (سعر ٢٠ مليون · عمر ٢٠ · ٤٬٠٠٠ ساعة · إنتاجية ٣٠٠) والحساب بيكمل</td></tr>
+<tr><td>خانات فاضية</td><td>كل الخانات فاضية</td><td>بترجع للحد الأدنى، صفر NaN</td></tr>
+<tr><td>إيجار صفر</td><td>إيجار ٠</td><td>مفيش تحذير إيجار كاذب — التحذير بيتطلب إيجار أكبر من صفر</td></tr>
+</tbody></table></div>
+
+<h2>٨. ملاحظة على الأرقام</h2>
+<div class="card"><p>كل رقم في الصفحة متاح للقراءة برمجياً من <code>window.__maada.values</code> بعد أي تعديل، فمراجعة الأرقام مش محتاجة قراءة الشاشة. لو رقم اختلف، القياس هو المرجع.</p></div>
+
+<div class="foot">Eng Amer Karim — حاسبة تكلفة تشغيل المعدة بالساعة · <a href="index.html">الحاسبة</a></div>
+</div>
+</body>
+</html>
