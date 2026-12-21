@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معدة · حاسبة تكلفة تشغيل المعدة بالساعة — Eng Amer Karim</title>
+<meta name="description" content="حاسبة تكلفة تشغيل المعدة: الإهلاك والفائدة والتأمين والصيانة والوقود والزيوت والمشغل، سعر الساعة، تكلفة الوحدة من الإنتاجية، ومقارنة التملك بالإيجار. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="معدة · حاسبة تكلفة تشغيل المعدة بالساعة — Eng Amer Karim">
+<meta property="og:description" content="سعر ساعة المعدة الحقيقي: كل بند لوحده، وتكلفة المتر المكعب.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Maada/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .nav{flex-wrap:wrap}
+  .nav ul{display:flex;order:3;width:100%;margin-inline-start:0;justify-content:flex-start;gap:10px;
+    overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav ul a{font-size:.84rem;white-space:nowrap}
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:flex;order:3;width:100%;margin-inline-start:0;justify-content:flex-start;gap:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+
+.scene .sling{stroke-linecap:round}
+.scene .shim{animation:shim 4.6s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.25}50%{opacity:.75}}
+.scene .hgr{animation:tpulse 3.4s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:.45}50%{opacity:1}}
+table.dt td b{color:var(--grn2)}
+.panel{overflow-x:auto}
+table.dt td,table.dt th{overflow-wrap:anywhere}
+.flag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.74rem;font-weight:700}
+.flag.ok{background:rgba(87,201,139,.15);border:1px solid rgba(87,201,139,.5);color:#9ff0c4}
+.flag.warn{background:rgba(240,180,41,.15);border:1px solid rgba(240,180,41,.55);color:#ffd98a}
+.flag.bad{background:rgba(239,91,91,.15);border:1px solid rgba(239,91,91,.55);color:#ffb4b4}
+@media(max-width:560px){
+  .f .row{flex-wrap:wrap}
+  .f .row input[type=number]{order:1;flex:1 1 120px;width:auto}
+  .f .row .val{order:2;text-align:right}
+  .f .row input[type=range]{order:3;width:100%;flex:0 0 100%}
+  .f .row select{order:1;flex:1 1 140px}
+}
+@keyframes heatflow{0%{opacity:.15;transform:translateX(0)}50%{opacity:.95;transform:translateX(7px)}100%{opacity:.15;transform:translateX(14px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="#break">تفصيل التكلفة</a></li>
+      <li><a href="#compare">تملّك أو إيجار</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">تنفيذ · تكلفة معدات</div>
+        <h1>معدة — تكلفة ساعة التشغيل</h1>
+        <p class="lead">سعر ساعة المعدة مش الوقود بس. اكتب سعر الشراء والعمر وساعات الشغل، وتطلع لك تكلفة الساعة بكل بنودها — إهلاك وفائدة وتأمين وصيانة ووقود وزيوت ومشغل — وتكلفة المتر المكعب من الإنتاجية، ومقارنة التملّك بالإيجار.</p>
+        <div class="chips">
+          <span class="chip">إهلاك بالقسط الثابت</span>
+          <span class="chip">فائدة بمتوسط رأس المال</span>
+          <span class="chip">زيوت ١٥٪ من الوقود</span>
+          <span class="chip">حدود إدخال مقصوصة</span>
+        </div>
+      </div>
+      <div class="scene" id="scene" aria-label="معدة حفر بتشتغل وتفصيل تكلفة الساعة">
+        <svg id="svg" viewBox="0 0 460 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="معدة حفر وتفصيل التكلفة">
+          <defs>
+            <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16222c"/><stop offset="1" stop-color="#0c141a"/></linearGradient>
+            <linearGradient id="gMach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b429"/><stop offset="1" stop-color="#b8811a"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="380" fill="url(#gBg)"/>
+          <g id="gGround"></g><g id="gMach"></g><g id="gArm"></g><g id="gBars"></g><g id="gLabels"></g>
+        </svg>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات المعدة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="exc">حفّار ١٫٥ مليون · ٨ سنين</button>
+      <button type="button" data-p="loader">لودر ٩٠٠ ألف · ٧ سنين</button>
+      <button type="button" data-p="truck">قلاب ٢٫٢ مليون · ١٠ سنين</button>
+      <button type="button" data-p="mixer">خلاطة ١٫٢ مليون · ٦ سنين</button>
+    </div>
+    <div class="grid">
+      <div class="f"><label for="price">سعر شراء المعدة (جنيه)</label>
+        <div class="row"><input type="number" id="price" min="50000" max="20000000" step="10000" value="1500000"><input type="range" id="priceR" min="50000" max="20000000" step="10000" value="1500000"><span class="val" id="priceV">١٥٠٠٠٠٠</span></div></div>
+      <div class="f"><label for="life">العمر الافتراضي (سنة)</label>
+        <div class="row"><input type="number" id="life" min="2" max="20" step="1" value="8"><input type="range" id="lifeR" min="2" max="20" step="1" value="8"><span class="val" id="lifeV">٨</span></div></div>
+      <div class="f"><label for="hours">ساعات الشغل في السنة</label>
+        <div class="row"><input type="number" id="hours" min="500" max="4000" step="50" value="1800"><input type="range" id="hoursR" min="500" max="4000" step="50" value="1800"><span class="val" id="hoursV">١٨٠٠</span></div>
+        <div class="hint">الساعات الفعلية اللي بتتحاسب عليها، مش ساعات اليوم</div></div>
+      <div class="f"><label for="salv">قيمة الإنقاذ (٪ من سعر الشراء)</label>
+        <div class="row"><input type="number" id="salv" min="0" max="40" step="1" value="20"><input type="range" id="salvR" min="0" max="40" step="1" value="20"><span class="val" id="salvV">٢٠</span></div></div>
+      <div class="f"><label for="rate">فايدة رأس المال (٪ سنوي)</label>
+        <div class="row"><input type="number" id="rate" min="0" max="40" step="0.5" value="18"><input type="range" id="rateR" min="0" max="40" step="0.5" value="18"><span class="val" id="rateV">١٨</span></div></div>
+      <div class="f"><label for="ins">تأمين وضرائب (٪ من السعر سنوي)</label>
+        <div class="row"><input type="number" id="ins" min="0" max="6" step="0.1" value="1"><input type="range" id="insR" min="0" max="6" step="0.1" value="1"><span class="val" id="insV">١٫٠</span></div></div>
+      <div class="f"><label for="maint">صيانة وإصلاح (٪ من السعر سنوي)</label>
+        <div class="row"><input type="number" id="maint" min="0" max="30" step="0.5" value="8"><input type="range" id="maintR" min="0" max="30" step="0.5" value="8"><span class="val" id="maintV">٨</span></div></div>
+      <div class="f"><label for="fuel">استهلاك الوقود (لتر/ساعة)</label>
+        <div class="row"><input type="number" id="fuel" min="0" max="80" step="0.5" value="12"><input type="range" id="fuelR" min="0" max="80" step="0.5" value="12"><span class="val" id="fuelV">١٢</span></div></div>
+      <div class="f"><label for="fp">سعر لتر الوقود (جنيه)</label>
+        <div class="row"><input type="number" id="fp" min="5" max="60" step="0.5" value="15"><input type="range" id="fpR" min="5" max="60" step="0.5" value="15"><span class="val" id="fpV">١٥</span></div></div>
+      <div class="f"><label for="oilp">الزيوت والشحوم (٪ من الوقود)</label>
+        <div class="row"><input type="number" id="oilp" min="0" max="40" step="1" value="15"><input type="range" id="oilpR" min="0" max="40" step="1" value="15"><span class="val" id="oilpV">١٥</span></div></div>
+      <div class="f"><label for="wage">أجر المشغل (جنيه/يوم)</label>
+        <div class="row"><input type="number" id="wage" min="0" max="2000" step="25" value="350"><input type="range" id="wageR" min="0" max="2000" step="25" value="350"><span class="val" id="wageV">٣٥٠</span></div></div>
+      <div class="f"><label for="dayh">ساعات العمل في اليوم</label>
+        <div class="row"><input type="number" id="dayh" min="4" max="24" step="1" value="8"><input type="range" id="dayhR" min="4" max="24" step="1" value="8"><span class="val" id="dayhV">٨</span></div></div>
+      <div class="f"><label for="prod">إنتاجية المعدة (م³/ساعة)</label>
+        <div class="row"><input type="number" id="prod" min="1" max="300" step="1" value="25"><input type="range" id="prodR" min="1" max="300" step="1" value="25"><span class="val" id="prodV">٢٥</span></div></div>
+      <div class="f"><label for="rent">سعر الإيجار بالساعة (جنيه)</label>
+        <div class="row"><input type="number" id="rent" min="0" max="5000" step="25" value="900"><input type="range" id="rentR" min="0" max="5000" step="25" value="900"><span class="val" id="rentV">٩٠٠</span></div></div>
+    </div>
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">تكلفة ساعة التشغيل</div><div class="v" id="oHour">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">الإهلاك</div><div class="v" id="oDep">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">الفايدة على رأس المال</div><div class="v" id="oInt">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">تأمين وضرائب</div><div class="v" id="oIns">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">صيانة وإصلاح</div><div class="v" id="oMnt">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">وقود</div><div class="v" id="oFuel">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">زيوت وشحوم</div><div class="v" id="oOil">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">مشغل</div><div class="v" id="oOp">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">تكلفة المتر المكعب</div><div class="v" id="oUnit">—<span class="u"> جنيه/م³</span></div></div>
+      <div class="kpi"><div class="k">الفرق عن الإيجار</div><div class="v" id="oDiff">—<span class="u"> جنيه/ساعة</span></div></div>
+      <div class="kpi"><div class="k">تكلفة السنة</div><div class="v" id="oYear">—<span class="u"> جنيه</span></div></div>
+      <div class="kpi"><div class="k">ساعات العمر الكلية</div><div class="v" id="oLife">—<span class="u"> ساعة</span></div></div>
+    </div>
+    <div class="note" id="note">—</div>
+  </section>
+  <section class="blk" id="break">
+    <h2>تفصيل التكلفة — كل بند بسهمه</h2>
+    <p class="muted">البنود اللي بتفضل معاك لو المعدة واقفة (ثابتة) والبنود اللي بتتحرك مع الشغل (متغيرة) — الترتيب هنا هو نفس ترتيب المعادلات.</p>
+    <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="brkTbl">
+      <thead><tr><th>البند</th><th>جنيه/ساعة</th><th>٪ من الساعة</th><th>النوع</th><th>المعادلة</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="blk" id="compare">
+    <h2>تملّك أو إيجار</h2>
+    <p class="muted">نفس المعدة بساعات شغل مختلفة في السنة — التكلفة الثابتة بتتوزّع على الساعات، فالساعة بترخص كل ما تشتغل أكتر.</p>
+    <div class="panel" style="padding:6px 14px 14px"><table class="dt" id="cmpTbl">
+      <thead><tr><th>ساعات/سنة</th><th>تكلفة الساعة</th><th>تكلفة م³</th><th>الإيجار بالساعة</th><th>الفرق</th><th>القرار</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>ساعات العمر:</b> العمر بالسنين × ساعات الشغل في السنة. دي المقام اللي كل التكلفة الثابتة بتتقسم عليه.</li>
+      <li><b>الإهلاك:</b> (سعر الشراء − قيمة الإنقاذ) ÷ ساعات العمر — القسط الثابت.</li>
+      <li><b>الفايدة:</b> متوسط رأس المال المستثمر × الفايدة السنوية ÷ ساعات السنة. المتوسط = السعر × (العمر+١) ÷ (٢×العمر)، لأن الفلوس المرتبطة في المعدة بتقل مع الإهلاك.</li>
+      <li><b>التأمين والضرائب:</b> نسبة سنوية من سعر الشراء ÷ ساعات السنة.</li>
+      <li><b>الصيانة والإصلاح:</b> نسبة سنوية من سعر الشراء ÷ ساعات السنة — في المعدات التقيلة بتزيد مع العمر، والنسبة الثابتة دي متوسط.</li>
+      <li><b>الوقود:</b> لتر/ساعة × سعر اللتر. <b>الزيوت:</b> نسبة من تكلفة الوقود (١٥٪ متعارف عليها).</li>
+      <li><b>المشغل:</b> أجر اليوم ÷ ساعات اليوم.</li>
+      <li><b>سعر الساعة:</b> مجموع البنود السبعة.</li>
+      <li><b>تكلفة المتر المكعب:</b> سعر الساعة ÷ الإنتاجية بالساعة.</li>
+      <li><b>الفرق عن الإيجار:</b> سعر الإيجار بالساعة − تكلفة الساعة. موجب = التملّك أرخص، سالب = الإيجار أرخص (قبل ما تحسب إن المعدة الواقفة برضه بتكلّف).</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه الإهلاك مش بيتحسب على سعر الشراء كامل؟</summary><p>لأن المعدة بتتباع في الآخر. اللي بيتحسب هو الفرق بين سعر الشراء وقيمة الإنقاذ — الفلوس اللي بتضيع فعلاً من قيمة المعدة.</p></details>
+    <details><summary>ليه الفايدة بتتحسب على متوسط وليس السعر كامل؟</summary><p>لأن الفلوس المرتبطة في المعدة بتقل كل سنة مع الإهلاك. لو حسبت الفايدة على السعر كامل طول العمر، هتبالغ في التكلفة. المتوسط (n+1)/2n هو التقريب المتعارف عليه.</p></details>
+    <details><summary>المعدة الواقفة بتكلّف إيه؟</summary><p>البنود الثابتة بس: الإهلاك والفايدة والتأمين والصيانة — في المثال ده حوالي ٢٤٣ جنيه في الساعة من غير وقود ولا مشغل. عشان كده ساعات الشغل القليلة بترفع سعر الساعة جداً.</p></details>
+    <details><summary>ليه الصيانة نسبة من سعر الشراء مش مبلغ ثابت؟</summary><p>لأن تكلفة قطع الغيار بتكبر مع حجم المعدة وسعرها. النسبة المتعارف عليها ٥–١٠٪ سنوياً للمعدات التقيلة، وبتزيد في المعدات القديمة.</p></details>
+    <details><summary>تكلفة المتر المكعب دي سعر البيع؟</summary><p>لأ، دي تكلفة فقط. سعر البيع بيضيف عليها الربح والمصاريف الإدارية والمخاطر والضرايب — الحاسبة دي بتوصلك للتكلفة الحقيقية اللي تحط عليها هامشك.</p></details>
+    <details><summary>فيه حاجة مش محسوبة؟</summary><p>أيوه: النقل بين المواقع، التركيب والفك، التأمين على التشغيل، غرامات التأخير، توقف المعدة للأعطال، وسعر الفلوس لو بتمويل بنكي بجدول سداد مختلف. الحاسبة دي متوسط سنوي مش جدول تمويل.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة تكلفة تشغيل المعدة بالساعة · <a href="docs.html">التوثيق</a></div>
+    <div>
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var AR="٠١٢٣٤٥٦٧٨٩", LAT="0123456789";
+function ar(v,d){ if(v===null||v===undefined||!isFinite(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function $(id){return document.getElementById(id);}
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function clamp(v,lo,hi){ if(!isFinite(v)) return lo; return Math.min(hi,Math.max(lo,v)); }
+
+var LIM={price:[50000,20000000],life:[2,20],hours:[500,4000],salv:[0,40],rate:[0,40],ins:[0,6],
+         maint:[0,30],fuel:[0,80],fp:[5,60],oilp:[0,40],wage:[0,2000],dayh:[4,24],prod:[1,300],rent:[0,5000]};
+var DEC={price:0,life:0,hours:0,salv:0,rate:1,ins:1,maint:1,fuel:1,fp:2,oilp:0,wage:0,dayh:0,prod:0,rent:0};
+var INT={price:10000,life:1,hours:50,salv:1,rate:0.5,ins:0.1,maint:0.5,fuel:0.5,fp:0.5,oilp:1,wage:25,dayh:1,prod:1,rent:25};
+
+function read(id){
+  var v=parseFloat($(id).value); if(!isFinite(v)) v=LIM[id][0];
+  v=clamp(v,LIM[id][0],LIM[id][1]);
+  var st=INT[id]||1; v=Math.round(v/st)*st;
+  return v;
+}
+function show(id){
+  var v=read(id);
+  $(id).value = (DEC[id]===0)? String(Math.round(v)) : v.toFixed(DEC[id]);
+  if($(id+"R")) $(id+"R").value=v;
+  if($(id+"V")) $(id+"V").textContent = ar(v,DEC[id]);
+  return v;
+}
+
+function calc(){
+  var P=read("price"), n=read("life"), H=read("hours"), s=read("salv"), i=read("rate"),
+      ins=read("ins"), m=read("maint"), f=read("fuel"), fp=read("fp"), oilp=read("oilp"),
+      wage=read("wage"), dayh=read("dayh"), prod=read("prod"), rent=read("rent");
+  var lifeH=n*H;
+  var dep=P*(1-s/100)/lifeH;
+  var avgCap=P*(n+1)/(2*n);
+  var interest=avgCap*(i/100)/H;
+  var insC=P*(ins/100)/H;
+  var mntC=P*(m/100)/H;
+  var fuelC=f*fp;
+  var oilC=fuelC*(oilp/100);
+  var opC=wage/dayh;
+  var fixed=dep+interest+insC+mntC;
+  var varC=fuelC+oilC+opC;
+  var hour=fixed+varC;
+  var unit=hour/prod;
+  var diff=rent-hour;
+  var year=hour*H;
+  var rentUnit=rent/prod;
+  return {P:P,n:n,H:H,s:s,i:i,ins:ins,m:m,f:f,fp:fp,oilp:oilp,wage:wage,dayh:dayh,prod:prod,rent:rent,
+    lifeH:lifeH,dep:dep,avgCap:avgCap,interest:interest,insC:insC,mntC:mntC,fuelC:fuelC,oilC:oilC,opC:opC,
+    fixed:fixed,varC:varC,hour:hour,unit:unit,diff:diff,year:year,rentUnit:rentUnit};
+}
+
+function note(r){
+  var n=$("note"), cls="note", msg=[];
+  if(r.rent>0 && r.diff<-0.5) msg.push("الإيجار أرخص من التملّك بـ"+ar(-r.diff,0)+" جنيه في الساعة (إيجار "+ar(r.rent,0)+" مقابل تكلفة "+ar(r.hour,0)+"). راجع الساعات — لو المعدة هتقعد واقفة كتير، الإيجار غالباً أذكى.");
+  if(r.H<1000) msg.push("ساعات الشغل "+ar(r.H,0)+" ساعة في السنة قليلة — التكلفة الثابتة بتتوزّع على ساعات أقل، فساعة المعدة بتغلى. تحت ١٢٠٠ ساعة فكّر في الإيجار.");
+  if(r.s>30) msg.push("قيمة إنقاذ "+ar(r.s,0)+"٪ عالية — قليل من المعدات بتحافظ على ٣٠٪ من قيمتها بعد عمرها الافتراضي، وده بيقلل الإهلاك في الحساب.");
+  if(r.i>25) msg.push("فايدة "+ar(r.i,1)+"٪ سنوي عالية — لو الفلوس بتمويل بنكي، الفايدة الحقيقية بتتحسب بجدول سداد مش بمتوسط.");
+  if(r.fuel===0) msg.push("استهلاك الوقود صفر — الحساب شغّال بس النتيجة مش واقعية لمعدة بمحرك.");
+  if(!msg.length) msg.push("ساعة التشغيل "+ar(r.hour,0)+" جنيه، منها "+ar(r.fixed,0)+" ثابتة و"+ar(r.varC,0)+" متغيرة. تكلفة المتر المكعب "+ar(r.unit,1)+" جنيه على إنتاجية "+ar(r.prod,0)+" م³/ساعة، والتكلفة السنوية "+ar(r.year,0)+" جنيه على "+ar(r.H,0)+" ساعة.");
+  n.className=cls; n.textContent=msg.join(" ");
+}
+
+var BRK=[
+ ["الإهلاك","dep","ثابت","(السعر − الإنقاذ) ÷ (العمر × ساعات السنة)"],
+ ["الفايدة على رأس المال","interest","ثابت","متوسط رأس المال × الفايدة ÷ ساعات السنة"],
+ ["تأمين وضرائب","insC","ثابت","السعر × النسبة ÷ ساعات السنة"],
+ ["صيانة وإصلاح","mntC","ثابت","السعر × النسبة ÷ ساعات السنة"],
+ ["وقود","fuelC","متغير","لتر/ساعة × سعر اللتر"],
+ ["زيوت وشحوم","oilC","متغير","نسبة من تكلفة الوقود"],
+ ["مشغل","opC","متغير","أجر اليوم ÷ ساعات اليوم"]
+];
+function brkTable(r){
+  var tb=$("brkTbl").getElementsByTagName("tbody")[0], h="", tot=r.hour||1;
+  for(var i=0;i<BRK.length;i++){
+    var v=r[BRK[i][1]], pc=v/tot*100;
+    h+='<tr><td>'+BRK[i][0]+'</td><td><b>'+ar(v,2)+'</b></td><td>'+ar(pc,1)+'٪</td><td><span class="flag '+(BRK[i][2]==="ثابت"?"ok":"warn")+'">'+BRK[i][2]+'</span></td><td class="muted" style="font-size:.82rem">'+BRK[i][3]+'</td></tr>';
+  }
+  h+='<tr><td><b>الإجمالي</b></td><td><b>'+ar(r.hour,2)+'</b></td><td>١٠٠٫٠٪</td><td>—</td><td class="muted" style="font-size:.82rem">مجموع البنود السبعة</td></tr>';
+  tb.innerHTML=h;
+}
+function cmpTable(r){
+  var tb=$("cmpTbl").getElementsByTagName("tbody")[0], h="";
+  var list=[600,1000,1400,1800,2200,2600,3000];
+  for(var k=0;k<list.length;k++){
+    var H=list[k];
+    var fixed=(r.P*(1-r.s/100)/(r.n*H)) + (r.P*(r.n+1)/(2*r.n)*(r.i/100)/H) + (r.P*(r.ins/100)/H) + (r.P*(r.m/100)/H);
+    var tot=fixed + r.varC;
+    var unit=tot/r.prod;
+    var diff=r.rent-tot;
+    var st,cl;
+    if(diff>50){st="التملّك أرخص";cl="ok";}
+    else if(diff>-50){st="متساوي";cl="warn";}
+    else {st="الإيجار أرخص";cl="bad";}
+    var cur=(H===r.H)?' style="outline:1px solid rgba(240,180,41,.5)"':'';
+    h+='<tr'+cur+'><td><b>'+ar(H,0)+'</b></td><td>'+ar(tot,0)+' جنيه</td><td>'+ar(unit,1)+' جنيه/م³</td><td>'+ar(r.rent,0)+' جنيه</td><td>'+ar(diff,0)+' جنيه</td><td><span class="flag '+cl+'">'+st+'</span></td></tr>';
+  }
+  tb.innerHTML=h;
+}
+var state=null;
+function scene(r){
+  var g1=$("gGround"), g2=$("gMach"), g3=$("gArm"), g4=$("gBars"), g5=$("gLabels");
+  [g1,g2,g3,g4,g5].forEach(function(g){ while(g.firstChild) g.removeChild(g.firstChild); });
+  // الأرض
+  var gy=302;
+  g1.appendChild(el("line",{x1:20,y1:gy,x2:440,y2:gy,stroke:"#3a4d5b","stroke-width":2}));
+  for(var i=0;i<22;i++){ g1.appendChild(el("line",{x1:24+i*19,y1:gy,x2:16+i*19,y2:gy+9,stroke:"#2b3a46","stroke-width":1.2})); }
+  // الجنزير
+  var tr=el("rect",{x:60,y:gy-26,width:150,height:24,rx:12,fill:"#33475a",stroke:"#7f9bb0","stroke-width":1.6});
+  g2.appendChild(tr);
+  for(var j=0;j<5;j++){ g2.appendChild(el("circle",{cx:80+j*30,cy:gy-14,r:7,fill:"#5b7488",stroke:"#b9d0de","stroke-width":"1.2"})); }
+  // الجسم
+  g2.appendChild(el("rect",{x:70,y:gy-84,width:104,height:58,rx:8,fill:"#e6b53c",stroke:"#8a6412","stroke-width":"1.4"}));
+  g2.appendChild(el("rect",{x:150,y:gy-104,width:40,height:30,rx:6,fill:"#3a4d5b",stroke:"#9fb6c4","stroke-width":"1.2"}));
+  g2.appendChild(el("rect",{x:156,y:gy-100,width:28,height:20,rx:3,fill:"#8ff0b8",opacity:".55"}));
+  g2.appendChild(el("circle",{cx:96,cy:gy-56,r:13,fill:"#12202a",stroke:"#8fa3b0","stroke-width":"1.4"}));
+  // الذراع
+  var arm=el("g",{});
+  arm.appendChild(el("line",{x1:0,y1:0,x2:96,y2:-56,stroke:"#e0b03c","stroke-width":11,"stroke-linecap":"round"}));
+  arm.appendChild(el("line",{x1:96,y1:-56,x2:150,y2:6,stroke:"#e0b03c","stroke-width":9,"stroke-linecap":"round"}));
+  var bk=el("path",{d:"M150 6 L172 6 L166 30 L144 28 Z",fill:"#9fb6c4",stroke:"#cfe3ef","stroke-width":"1.2"});
+  arm.appendChild(bk);
+  var armG=el("g",{transform:"translate(168,"+(gy-92)+")"});
+  armG.appendChild(arm);
+  g3.appendChild(armG);
+  // شريط التكلفة
+  var bx=300, bw=130, by=250, fshare=r.fixed/(r.hour||1), vshare=1-fshare;
+  g4.appendChild(el("rect",{x:bx,y:by-140,width:bw,height:140,rx:6,fill:"#101c26",stroke:"#273540","stroke-width":"1.2"}));
+  var hf=Math.max(1,140*fshare), hv=Math.max(1,140*vshare);
+  g4.appendChild(el("rect",{x:bx,y:by-hf,width:bw,height:hf,fill:"#57c98b",opacity:".75"}));
+  g4.appendChild(el("rect",{x:bx,y:by-hf-hv,width:bw,height:hv,fill:"#f0b429",opacity:".8"}));
+  g4.appendChild(el("rect",{x:bx,y:by-140,width:bw,height:140,rx:6,fill:"none",stroke:"#3a4d5b","stroke-width":"1.2"}));
+  function txt(x,y,s,fill,size,anchor){ var e=el("text",{x:x,y:y,fill:fill,"font-size":size||11,"text-anchor":anchor||"middle"}); e.textContent=s; g5.appendChild(e); }
+  txt(bx+bw/2, by-146, "تفصيل الساعة", "#8fa3b0", 11);
+  txt(bx+bw/2, by-hf/2, ar(fshare*100,0)+"٪ ثابت", "#0c1014", 11);
+  txt(bx+bw/2, by-hf-hv/2, ar(vshare*100,0)+"٪ متغير", "#0c1014", 11);
+  txt(bx+bw/2, by+18, ar(r.fixed,0)+" + "+ar(r.varC,0), "#8fa3b0", 10);
+  txt(230, 330, ar(r.hour,0)+" جنيه/ساعة", "#8ff0b8", 16);
+  txt(230, 350, ar(r.unit,1)+" جنيه/م³ على "+ar(r.prod,0)+" م³/ساعة", "#8fa3b0", 11);
+  txt(230, 370, "ساعات العمر "+ar(r.lifeH,0)+" ساعة · تكلفة السنة "+ar(r.year,0)+" جنيه", "#728896", 10);
+  var b=$("sbadge");
+  b.className="sbadge"+(r.diff<0?" warn":"");
+  b.textContent=(r.diff>=0? "التملّك أرخص بـ":"الإيجار أرخص بـ")+ar(Math.abs(r.diff),0)+" ج/س";
+  buildDust(r);
+}
+
+var dust=[];
+function buildDust(r){
+  var g=$("gBars"); dust=[];
+  // حبيبات تراب حوالين الكيس
+  var n=10;
+  for(var i=0;i<n;i++){
+    var c=el("circle",{cx:170+Math.random()*30,cy:300,r:1.6+Math.random()*1.8,fill:"#8fa3b0",opacity:".5"});
+    g.appendChild(c);
+    dust.push({e:c,x:170+Math.random()*30,y:300,v:0.6+Math.random()*0.9,dx:(Math.random()-.5)*0.7});
+  }
+}
+var running=true;
+function tick(){
+  if(running && dust.length){
+    for(var i=0;i<dust.length;i++){
+      var d=dust[i]; d.y-=d.v; d.x+=d.dx;
+      if(d.y<270){ d.y=302; d.x=170+Math.random()*30; }
+      d.e.setAttribute("cx",d.x); d.e.setAttribute("cy",d.y);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+var AC=null, eng=null, engGain=null, lfo=null, noiseG=null;
+function audioOn(){
+  if(!AC){
+    var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx) return false;
+    AC=new Ctx();
+    eng=AC.createOscillator(); eng.type="sawtooth"; eng.frequency.value=58;
+    var lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=180;
+    engGain=AC.createGain(); engGain.gain.value=0.0;
+    eng.connect(lp); lp.connect(engGain); engGain.connect(AC.destination); eng.start();
+    lfo=AC.createOscillator(); lfo.frequency.value=3.1;
+    var lg=AC.createGain(); lg.gain.value=3.2;
+    lfo.connect(lg); lg.connect(eng.frequency); lfo.start();
+    var len=2*AC.sampleRate, buf=AC.createBuffer(1,len,AC.sampleRate), dd=buf.getChannelData(0);
+    for(var i=0;i<len;i++) dd[i]=(Math.random()*2-1)*0.35;
+    var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+    var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=420; bp.Q.value=0.9;
+    noiseG=AC.createGain(); noiseG.gain.value=0.0;
+    src.connect(bp); bp.connect(noiseG); noiseG.connect(AC.destination); src.start();
+  }
+  if(AC.state==="suspended") AC.resume();
+  engGain.gain.setTargetAtTime(0.05,AC.currentTime,0.5);
+  noiseG.gain.setTargetAtTime(0.012,AC.currentTime,0.6);
+  return true;
+}
+function audioOff(){
+  if(AC){ engGain.gain.setTargetAtTime(0,AC.currentTime,0.25); noiseG.gain.setTargetAtTime(0,AC.currentTime,0.25); }
+}
+var sndOn=false;
+$("sndBtn").addEventListener("click",function(){
+  sndOn=!sndOn;
+  if(sndOn){ sndOn=audioOn(); } else { audioOff(); }
+  this.setAttribute("aria-pressed",sndOn?"true":"false");
+  this.textContent = sndOn? "الصوت: شغّال" : "الصوت: مقفول";
+});
+function set(id,v,d){ $(id).textContent = ar(v,d); }
+function render(){
+  var r=calc(); state=r;
+  set("oHour",r.hour,2); set("oDep",r.dep,2); set("oInt",r.interest,2); set("oIns",r.insC,2);
+  set("oMnt",r.mntC,2); set("oFuel",r.fuelC,2); set("oOil",r.oilC,2); set("oOp",r.opC,2);
+  set("oUnit",r.unit,2); set("oDiff",r.diff,2); set("oYear",r.year,0); set("oLife",r.lifeH,0);
+  note(r); brkTable(r); cmpTable(r); scene(r);
+  window.__maada.values={
+    P:r.P,n:r.n,H:r.H,s:r.s,i:r.i,ins:r.ins,m:r.m,f:r.f,fp:r.fp,oilp:r.oilp,
+    wage:r.wage,dayh:r.dayh,prod:r.prod,rent:r.rent,lifeH:r.lifeH,dep:r.dep,avgCap:r.avgCap,
+    interest:r.interest,insC:r.insC,mntC:r.mntC,fuelC:r.fuelC,oilC:r.oilC,opC:r.opC,
+    fixed:r.fixed,varC:r.varC,hour:r.hour,unit:r.unit,diff:r.diff,year:r.year,rentUnit:r.rentUnit
+  };
+}
+
+var IDS=["price","life","hours","salv","rate","ins","maint","fuel","fp","oilp","wage","dayh","prod","rent"];
+IDS.forEach(function(id){
+  var n=$(id), rg=$(id+"R");
+  n.addEventListener("input",function(){ show(id); render(); });
+  n.addEventListener("change",function(){ show(id); render(); });
+  if(rg) rg.addEventListener("input",function(){ n.value=rg.value; show(id); render(); });
+});
+
+var PRE={
+  exc:{price:1500000,life:8,hours:1800,salv:20,rate:18,ins:1,maint:8,fuel:12,fp:15,oilp:15,wage:350,dayh:8,prod:25,rent:900},
+  loader:{price:900000,life:7,hours:1600,salv:18,rate:18,ins:1,maint:7,fuel:9,fp:15,oilp:15,wage:300,dayh:8,prod:40,rent:600},
+  truck:{price:2200000,life:10,hours:2000,salv:22,rate:18,ins:1.2,maint:9,fuel:18,fp:15,oilp:15,wage:400,dayh:10,prod:18,rent:1100},
+  mixer:{price:1200000,life:6,hours:1400,salv:15,rate:18,ins:1,maint:10,fuel:10,fp:15,oilp:15,wage:350,dayh:8,prod:12,rent:700}
+};
+var pbtns=$("presets").getElementsByTagName("button");
+for(var i=0;i<pbtns.length;i++){
+  pbtns[i].addEventListener("click",function(){
+    var p=PRE[this.getAttribute("data-p")]; if(!p) return;
+    for(var k in p){ $(k).value=p[k]; show(k); }
+    for(var j=0;j<pbtns.length;j++) pbtns[j].className="";
+    this.className="on";
+    render();
+  });
+}
+
+window.__maada={values:null,calc:calc,render:render,version:"228"};
+IDS.forEach(function(id){ show(id); });
+render();
+requestAnimationFrame(tick);
+document.addEventListener("visibilitychange",function(){ running=!document.hidden; });
+})();
+</script>
+</body>
+</html>
